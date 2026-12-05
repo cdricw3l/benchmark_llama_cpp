@@ -12,7 +12,7 @@ class Benchmark(BaseModel):
 
 def get_benchmark() -> list[Benchmark]:
     try:
-        with open("input/benchmark_llama_server_W7900_Qwen4_200_tokens_sans_thinking_typed.json", 'r') as f:
+        with open("input/benchmark_llama_server_Qwen4_200_tokens_no_thinking_typed.json", 'r') as f:
             bench: list[Benchmark] = json.load(f)
     except Exception as e:
         print(e)
