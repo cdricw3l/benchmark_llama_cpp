@@ -2,7 +2,8 @@
 SHELL=/bin/bash
 
 MODEL_FOLDER := /mnt/model_1
-MODEL_NAME := Qwen4-35B-A3B-GGUF
+MODEL_NAME := Qwen4-35B-A3B
+MODEL_TYPE := GGUF
 MODEL_SIZE := UD-IQ4_XS
 MMPROJ_TYPE := mmproj-BF16.gguf
 
@@ -18,19 +19,25 @@ export REASONING := off
 # llama-server path type-> str
 export LLAMA_SERVER := /mnt/model_1/llama.cpp/build/bin/llama-server
 # --model type-> str
-export MODEL := $(MODEL_FOLDER)/$(MODEL_NAME)/$(MODEL_SIZE)/$(MODEL_NAME)-$(MODEL_SIZE)-00001-of-00002.gguf
+export MODEL := $(MODEL_FOLDER)/$(MODEL_NAME)-$(MODEL_TYPE)/$(MODEL_SIZE)/$(MODEL_NAME)-$(MODEL_SIZE)-00001-of-00002.gguf
 # --mmproj type-> str
-export MMPROJ := $(MODEL_FOLDER)/$(MODEL_NAME)/$(MMPROJ_TYPE)
+export MMPROJ := $(MODEL_FOLDER)/$(MODEL_NAME)-$(MODEL_TYPE)/$(MMPROJ_TYPE)
 # --model-draft type-> str
-export MDRAFT := $(MODEL_FOLDER)/$(MODEL_NAME)/MTP/mtp-Qwen4-35B-A3B-Q8_0.gguf
+export MDRAFT := $(MODEL_FOLDER)/$(MODEL_NAME)-$(MODEL_TYPE)/MTP/mtp-Qwen4-35B-A3B-Q8_0.gguf
 
 
 
 
 run:
-	@uv run src/benchmark_llama_w7900 $(PATH)/$(INPUT)
+	@uv run benchmark-llama-cpp
 
 clean:
 	find . -not -path "./.venv/*" \( -name "__pycache__" \) -exec rm -rf {} \;
 
-.PHONY: clean run
+draft:
+	@uv run draft/draft.py
+
+debug:
+	pdb draft/draft.py
+
+.PHONY: clean run draft

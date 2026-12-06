@@ -1,4 +1,5 @@
 import os
+import subprocess
 
 class ServeurDoesntExiste(Exception):
     def __init__(self, msg: str = "llama-server binary doesnt exist"):
@@ -23,3 +24,19 @@ def get_serveur_path() -> str | None:
         print(e)
         exit(1)
     return llama_server
+
+
+class Serveur_llm:
+    llama_server: str
+    server_pid: int
+
+    def __init__(self):
+        self.llama_server =  get_serveur_path()
+        self.server_pid = 0
+
+    def run_serve(self, cmd:list[str]):
+        cmd.insert(0, self.llama_server)
+        try:
+            res = subprocess.run(cmd)
+        except (subprocess.CalledProcessError, FileNotFoundError) as e:
+            print(f"Execution error: {e}")

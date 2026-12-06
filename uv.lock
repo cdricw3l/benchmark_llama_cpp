@@ -12,7 +12,7 @@ wheels = [
 ]
 
 [[package]]
-name = "benchmark-llama-w7900"
+name = "benchmark-llama-cpp"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
